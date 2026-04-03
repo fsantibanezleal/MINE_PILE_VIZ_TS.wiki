@@ -4,7 +4,7 @@
 
 Mine Pile Visualizer exists to turn app-ready outputs from a mineral tracking simulation engine into a coherent operator-facing reading surface.
 
-The main goal is not to replace the engine. The goal is to make its outputs inspectable in a way that preserves:
+The goal is not to replace the engine. The goal is to make its outputs inspectable in a way that preserves:
 
 - circuit structure
 - current transport state
@@ -13,7 +13,7 @@ The main goal is not to replace the engine. The goal is to make its outputs insp
 
 ## Why The Product Is Needed
 
-Operational review often requires moving between multiple questions that are hard to answer from raw files alone:
+Operational review often requires moving between multiple questions that are difficult to answer from raw files alone:
 
 - How is the modeled area connected from stage to stage?
 - What is currently moving through transport objects?
@@ -22,6 +22,16 @@ Operational review often requires moving between multiple questions that are har
 - How does one pile organize downstream discharge structure?
 
 Those questions are related, but they are not the same question. The product is therefore organized into separate routed workspaces instead of one overloaded screen.
+
+## Who The Product Is For
+
+The product currently serves three broad reading needs:
+
+- operators or engineers who need a fast visual read of the modeled area
+- reviewers who need to compare current state versus historical summary
+- developers or analysts who need to verify that the runtime cache is being interpreted correctly
+
+These audiences overlap, but they do not need the same evidence first.
 
 ## Primary Operator Questions
 
@@ -33,9 +43,9 @@ Those questions are related, but they are not the same question. The product is 
 | `Profiler` | How do summarized snapshots change through time? |
 | `Simulator` | How does one selected pile organize downstream discharge routes? |
 
-## Reading Philosophy
+## Operator Reading Flow
 
-The product uses a progressive reading flow:
+The product is built around a progressive reading flow:
 
 1. Start with structure in `Circuit`
 2. Move to current transport state in `Live State`
@@ -43,6 +53,31 @@ The product uses a progressive reading flow:
 4. Review historical summarized change in `Profiler`
 5. Use `Simulator` when one pile becomes the center of the discharge-reading problem
 
-## Boundaries
+That flow matters because the same object can be structurally relevant, currently active, historically summarized, and pile-centric at different moments of the same review.
 
-The product intentionally avoids exposing upstream internal modeling details. It is documented and presented as a visualizer over app-ready outputs, not as a direct window into upstream engine internals.
+## Decisions The Product Supports
+
+The application is meant to support decisions such as:
+
+- whether the modeled circuit structure is being interpreted correctly
+- whether the current transport picture matches expectations
+- whether the selected property distribution inside one pile looks plausible
+- whether summarized historical snapshots are shifting in the expected direction
+- whether one pile's reclaim structure is being read coherently through its downstream routes
+
+## Product Principles
+
+- One route should answer one main question first.
+- Shared UI is acceptable only when the surrounding meaning remains route-specific.
+- The runtime contract must stay explicit and inspectable.
+- The product must remain usable from a local cache without hidden services.
+
+## Boundaries And Non-Goals
+
+The product intentionally avoids:
+
+- exposing upstream internal modeling details
+- embedding raw-source conversion logic in tracked code
+- turning the wiki or repository docs into a substitute for private operational documents
+
+The product is documented and presented as a visualizer over app-ready outputs, not as a direct window into upstream engine internals.

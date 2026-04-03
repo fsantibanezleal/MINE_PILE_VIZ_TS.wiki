@@ -1,0 +1,79 @@
+# Development And Validation
+
+## Purpose
+
+This page describes how the repository is intended to grow and how changes should be validated.
+
+## Development Style
+
+The product is expected to evolve through small tracked slices rather than large uncontrolled jumps.
+
+The preferred pattern is:
+
+1. identify one focused improvement
+2. implement it with reusable logic where appropriate
+3. keep route meaning explicit
+4. validate the slice
+5. track the release in versioned history
+
+## Reuse Expectations
+
+The repository already documents a reuse-first direction:
+
+- extract shared components when the same operator-facing pattern appears in two or more routes with the same meaning
+- keep route-local orchestration local unless it becomes genuinely shared
+- prefer extracting shared formatting, summary, and distribution helpers before copying route logic
+
+## Documentation Expectations
+
+- tracked documentation stays in English
+- reusable logic and shared components should carry clear purpose documentation when needed
+- route assumptions about source, resolution, and time basis should be explained in product-facing surfaces, not only in code
+
+## Validation Surface
+
+The baseline validation commands are:
+
+- `pnpm lint`
+- `pnpm test`
+- `pnpm build`
+- `pnpm test:e2e`
+
+Not every slice needs the full browser suite, but route or rendering changes should keep the most relevant end-to-end coverage in mind.
+
+## Versioning Policy
+
+The tracked version format is fixed-width:
+
+- `x.xx.xxx`
+
+Interpretation:
+
+- rightmost block: merged tracked slices
+- middle block: broader grouped milestone when intentionally declared
+- leftmost block: major baseline shift
+
+## Release Tracking
+
+Release tracking currently lives in:
+
+- `CHANGELOG.md`
+- `README.md`
+
+The wiki history pages complement that release log with grouped narrative rather than replacing it.
+
+## Local Runtime Expectations
+
+The product is local-first:
+
+- the runtime cache is expected under `.local/app-data/v1/`
+- `APP_DATA_ROOT` can override that root
+- `data/` remains excluded from the tracked repository
+
+## Current Development Principles
+
+- keep route differentiation explicit
+- avoid repeating the same information across multiple panels or routes
+- preserve shared semantics across workspaces
+- keep runtime-contract failures visible and explicit
+- prefer general parametric layout rules over hardcoded one-off behavior

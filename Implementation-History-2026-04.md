@@ -4,19 +4,31 @@
 
 During this implementation phase, the product moved from a route scaffold into a more differentiated operator-facing tool.
 
-## Major Themes
+## Chronology By Tracked Slice
+
+| Version | Main Direction |
+|---|---|
+| `0.01.055` | transport and route semantics became more explicit across views |
+| `0.01.056` | circuit route was pulled back toward structural reading |
+| `0.01.057` | duplicated state blocks were reduced inside routed pages |
+| `0.01.058` | stage containment and circuit layout breathing room improved |
+| `0.01.059` | route-purpose semantics became explicit in the UI itself |
+
+## Major Product Themes
 
 ### 1. Circuit Reading Became More Deliberate
 
 - `2D`, `3D`, and diagram circuit modes were strengthened as distinct but related surfaces
 - stage boxes and automatic layout gained more branch-aware containment and spacing
 - anchor inventories and transport-role semantics became more explicit
+- the circuit route was explicitly reframed as structural reading rather than a material-content surface
 
 ### 2. Stockpile Reading Became More Practical
 
 - pile views were aligned with `1D`, `2D`, and `3D` dimensionality
 - `3D` voxel rendering was hardened for visibility and performance
 - feed and discharge anchors were brought closer to the pile figure itself
+- pile-centric hover and inspection behavior became more consistent
 
 ### 3. Route Semantics Became Clearer
 
@@ -29,6 +41,7 @@ During this implementation phase, the product moved from a route scaffold into a
 - the simulator was reorganized around one central pile or virtual pile
 - discharge outputs became first-class route selectors
 - downstream route content was grouped by reclaim structure instead of flat repetition
+- grouped discharge semantics became more explicit
 
 ### 5. Runtime Contract Discipline Improved
 
@@ -36,17 +49,45 @@ During this implementation phase, the product moved from a route scaffold into a
 - partial or unavailable runtime inputs now fail more gracefully
 - the repository remained intentionally separate from upstream raw-source serializers
 
-## Recent Tracked Versions
+## Repository Areas Touched Most Heavily
 
-| Version | Main Direction |
-|---|---|
-| `0.01.055` | transport and route semantics became more explicit across views |
-| `0.01.056` | circuit route was pulled back toward structural reading |
-| `0.01.057` | duplicated state blocks were reduced inside routed pages |
-| `0.01.058` | stage containment and circuit layout breathing room improved |
-| `0.01.059` | route-purpose semantics became explicit in the UI itself |
+### `app/`
 
-## Open Direction
+- route hero framing
+- route-intent and route-basis semantics
+- route entry-point descriptions
+
+### `components/`
+
+- workspace differentiation
+- reusable inspector panels
+- charting and rendering surfaces
+- pile and circuit visual behavior
+
+### `lib/`
+
+- circuit presentation logic
+- graph layout logic
+- property display and distribution logic
+- simulator and profiler semantics
+
+### `tests/`
+
+- route regression coverage
+- rendering behavior assertions
+- shared component tests
+
+## What This Phase Achieved
+
+By the end of this phase, the product no longer reads like one generic inspector repeated five times. The routes are still evolving, but there is now a stronger distinction between:
+
+- structure
+- current dense state
+- current dense pile internals
+- historical summary
+- pile-centered discharge reading
+
+## Remaining Direction
 
 The next meaningful implementation effort still points toward:
 

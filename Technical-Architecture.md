@@ -22,16 +22,42 @@ The runtime is local-first:
 - the default cache root is `.local/app-data/v1/`
 - `APP_DATA_ROOT` can override the cache location
 
-## Rendering Stack
+## High-Level Data Flow
 
-| Surface | Technology | Why It Is Used |
-|---|---|---|
-| Circuit diagram | `@xyflow/react` + `dagre` | Abstract graph reading with node/edge interaction and automatic left-to-right layout |
-| Circuit illustration `2D` | `React` + `SVG` + `CSS` | Fine control over custom equipment-like symbolic drawing |
-| Circuit illustration `3D` | `@react-three/fiber` + `three` + `@react-three/drei` | Real `3D` scene, camera control, labels, and stage volumes |
-| Stockpile `1D` and `2D` | `React` + `HTML/CSS` | Lightweight dense views for columns and heatmaps |
-| Stockpile `3D` | `@react-three/fiber` + `three` + `@react-three/drei` | Voxel-like `3D` rendering with camera interaction |
-| High-density voxel rendering | `three` `instancedMesh` | Better scaling than creating one mesh per cell |
+1. The route page loads app-ready manifest and registry data on the server.
+2. Server-only loaders validate runtime capabilities and resolve the first required objects.
+3. The route workspace receives typed data and handles local interaction state.
+4. Additional dense or historical payloads are loaded on demand when needed.
+5. Shared display helpers keep property labels, summaries, and distributions aligned across routes.
+
+## Client And Server Responsibilities
+
+### Server-Side
+
+- runtime file access
+- contract validation
+- capability enforcement
+- initial route-safe loading
+- typed error shaping
+
+### Client-Side
+
+- route interaction state
+- selection and hover state
+- view-mode switching
+- rendering and charting
+- cross-route navigation context
+
+## Rendering Architecture
+
+The product uses different rendering strategies depending on the kind of evidence being shown:
+
+- diagram surfaces use graph-native libraries
+- symbolic illustrations use `SVG`
+- dense `3D` scenes use `three` through React bindings
+- simple dense `1D` and `2D` surfaces use plain React plus HTML/CSS
+
+The detailed grouped view of licenses and rendering rationale lives in [Rendering Stack And Licensing](Rendering-Stack-And-Licensing).
 
 ## Layout Model
 
@@ -42,16 +68,37 @@ Circuit placement is intentionally split between:
 
 This keeps layout reasoning separate from actual render surfaces, so `Diagram`, `Illustration 2D`, and `Illustration 3D` can share one evolving spatial model.
 
-## Data Loading Model
+## Shared UI And Logic Building Blocks
 
-Server-side loaders validate and expose the app-ready contract before UI consumption.
+Important shared building blocks include:
 
-Typical responsibilities:
+- route-basis framing panels
+- route-intent panels
+- profiled properties panel
+- mass distribution chart
+- cell focus panel
+- quality label and formatting helpers
+- shared weighted summary logic
 
-- read manifests and registries
-- validate required capabilities
-- expose live snapshots, pile datasets, and profiler summaries
-- fail with typed route-safe errors when contract files are missing or invalid
+These components reduce drift between routes while still allowing each route to keep its own orchestration logic.
+
+## Performance Strategy
+
+The product already favors a few explicit performance rules:
+
+- load heavy stockpile datasets on demand
+- load profiler detail on demand
+- use visible-content strategies before full dense `3D` expansion
+- rely on `instancedMesh` for dense `3D` voxel rendering
+- keep route pages server-light until the user asks for heavier detail
+
+## Error Handling Strategy
+
+The runtime is expected to degrade safely when cache data is missing or partial:
+
+- route pages use capability checks before rendering workspaces
+- missing files are turned into route-safe availability messages
+- heavy views prefer empty or unavailable states over silent failure
 
 ## Validation Surface
 
@@ -61,7 +108,7 @@ Typical responsibilities:
 | Browser-level route checks | `Playwright` |
 | Static checks | `eslint`, TypeScript during `next build` |
 
-## Design Principle
+## Design Principles
 
 The architecture favors:
 
@@ -69,3 +116,4 @@ The architecture favors:
 - reusable components over duplicated workspace logic
 - explicit runtime contract boundaries
 - local operation without hidden serializers inside the tracked repository
+- small tracked slices that keep validation green
