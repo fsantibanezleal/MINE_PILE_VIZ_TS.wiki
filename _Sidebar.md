@@ -15,7 +15,13 @@
 - [Repository Structure](Repository-Structure)
 - [Development And Validation](Development-And-Validation)
 
+## Issue Topics
+
+- [Issue Topics](Issue-Topics)
+- [3D Stockpile Voxel Rendering And Color Visibility](Issue-Topic-3D-Stockpile-Voxel-Rendering)
+
 ## Evolution
 
 - [Implementation History](Implementation-History)
+- [Implementation History By Area](Implementation-History-By-Area)
 - [Implementation History 2026-04](Implementation-History-2026-04)

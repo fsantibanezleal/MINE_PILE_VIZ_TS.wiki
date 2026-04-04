@@ -13,6 +13,14 @@ During this implementation phase, the product moved from a route scaffold into a
 | `0.01.057` | duplicated state blocks were reduced inside routed pages |
 | `0.01.058` | stage containment and circuit layout breathing room improved |
 | `0.01.059` | route-purpose semantics became explicit in the UI itself |
+| `0.01.060` | material-time reading became reusable across live, piles, profiler, and simulator |
+| `0.01.061` | simulator moved further away from generic pile inspection and toward discharge-route context |
+| `0.01.064` | live route became belt-first and circuit layout used richer stage budget rules |
+| `0.01.065` | stage-board layout became shared across diagram, `2D`, and `3D` circuit views |
+| `0.01.066` | profiler gained a dedicated historical reading surface instead of repeating stockpile panels |
+| `0.01.067` | issue evidence started being captured explicitly around `3D` stockpile rendering |
+| `0.01.068` | literal mass histograms replaced pseudo-histogram visual treatment |
+| `0.01.069` | visible colored voxel rendering was restored through merged geometry rather than fragile instance coloring |
 
 ## Major Product Themes
 
@@ -29,6 +37,7 @@ During this implementation phase, the product moved from a route scaffold into a
 - `3D` voxel rendering was hardened for visibility and performance
 - feed and discharge anchors were brought closer to the pile figure itself
 - pile-centric hover and inspection behavior became more consistent
+- literal mass histograms replaced color-strip approximations for numeric distributions
 
 ### 3. Route Semantics Became Clearer
 
@@ -48,6 +57,12 @@ During this implementation phase, the product moved from a route scaffold into a
 - server-side cache readers were hardened
 - partial or unavailable runtime inputs now fail more gracefully
 - the repository remained intentionally separate from upstream raw-source serializers
+
+### 6. Evidence And Debugging Discipline Improved
+
+- relevant issues now capture screenshots or concrete visual evidence when the failure is graphical
+- problem-topic pages in the wiki preserve reasoning paths, not only final outcomes
+- debugging history is now treated as reusable project knowledge instead of disposable conversation
 
 ## Repository Areas Touched Most Heavily
 
@@ -95,3 +110,4 @@ The next meaningful implementation effort still points toward:
 - continued improvement of automatic circuit placement quality
 - richer time semantics
 - richer cache-driven geometry for pile I/O overlays once the runtime contract expands
+- continued conversion of major issue threads into reusable problem-topic pages

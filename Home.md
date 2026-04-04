@@ -11,7 +11,9 @@ The wiki is organized by reading intent so different audiences can go directly t
 - [Rendering Stack And Licensing](Rendering-Stack-And-Licensing)
 - [Repository Structure](Repository-Structure)
 - [Development And Validation](Development-And-Validation)
+- [Issue Topics](Issue-Topics)
 - [Implementation History](Implementation-History)
+- [Implementation History By Area](Implementation-History-By-Area)
 
 ## Recommended Reading Paths
 
@@ -34,11 +36,17 @@ The wiki is organized by reading intent so different audiences can go directly t
 2. [Development And Validation](Development-And-Validation)
 3. [Implementation History](Implementation-History)
 
+### Debugging And Evidence Reading
+
+1. [Issue Topics](Issue-Topics)
+2. [3D Stockpile Voxel Rendering And Color Visibility](Issue-Topic-3D-Stockpile-Voxel-Rendering)
+3. [Implementation History](Implementation-History)
+
 ## Current Product Baseline
 
 | Topic | Current State |
 |---|---|
-| Active tracked version | `0.01.059` |
+| Active tracked version | `0.01.069` |
 | Routed workspaces | `5` |
 | Views | circuit, simulator, live state, stockpiles, profiler |
 | Stockpile dimensional support | `1D`, `2D`, `3D` |
@@ -53,6 +61,7 @@ The wiki is organized by reading intent so different audiences can go directly t
 - which libraries and rendering approaches are used in the product
 - what the runtime cache is expected to provide
 - how the repository is structured
+- how major problems were investigated, evidenced, and resolved
 - how implementation decisions have evolved through tracked slices
 
 ## What This Wiki Does Not Cover
@@ -81,3 +90,4 @@ The current implementation direction still points toward:
 - continued improvement of automatic circuit layout quality
 - richer time semantics across views
 - richer cache-driven pile I/O geometry once the runtime contract expands
+- continued use of issue evidence and problem-topic pages for non-trivial debugging paths
