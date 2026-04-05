@@ -22,6 +22,7 @@ The implementation history is organized with three complementary views:
 
 ## Main Themes Tracked Here
 
+- release baselines and version shifts
 - route differentiation
 - circuit layout maturity
 - pile rendering evolution

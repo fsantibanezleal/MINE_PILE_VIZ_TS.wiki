@@ -23,9 +23,12 @@ Routes are declared under `app/`, for example:
 
 - `app/circuit/`
 - `app/live/`
-- `app/stockpiles/`
 - `app/profiler/`
 - `app/simulator/`
+
+Compatibility alias:
+
+- `app/stockpiles/` redirects into `app/live/` with `view=piles`
 
 These pages define route framing and initial server-side loading, but they should avoid swallowing all route logic themselves.
 
@@ -39,7 +42,7 @@ These pages define route framing and initial server-side loading, but they shoul
 Examples of shared UI responsibilities:
 
 - route framing
-- profiled property summaries
+- profiled quality summaries
 - mass-weighted distributions
 - hovered-cell detail
 - cross-route navigation helpers

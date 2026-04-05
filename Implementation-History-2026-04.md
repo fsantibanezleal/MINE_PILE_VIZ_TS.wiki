@@ -21,6 +21,8 @@ During this implementation phase, the product moved from a route scaffold into a
 | `0.01.067` | issue evidence started being captured explicitly around `3D` stockpile rendering |
 | `0.01.068` | literal mass histograms replaced pseudo-histogram visual treatment |
 | `0.01.069` | visible colored voxel rendering was restored through merged geometry rather than fragile instance coloring |
+| `1.00.000` | first stable release baseline was declared and validated end to end |
+| `1.00.001` | the former `Stockpiles` route was absorbed into `Live > Piles / VPiles` and retained only as a compatibility alias |
 
 ## Major Product Themes
 
@@ -31,19 +33,21 @@ During this implementation phase, the product moved from a route scaffold into a
 - anchor inventories and transport-role semantics became more explicit
 - the circuit route was explicitly reframed as structural reading rather than a material-content surface
 
-### 2. Stockpile Reading Became More Practical
+### 2. Pile Reading Became More Practical
 
 - pile views were aligned with `1D`, `2D`, and `3D` dimensionality
 - `3D` voxel rendering was hardened for visibility and performance
 - feed and discharge anchors were brought closer to the pile figure itself
 - pile-centric hover and inspection behavior became more consistent
 - literal mass histograms replaced color-strip approximations for numeric distributions
+- the dedicated stockpile workspace was ultimately folded into the live dense pile subview
 
 ### 3. Route Semantics Became Clearer
 
 - the product reduced duplicated panels and repeated route context
 - each routed page now states its operator question and route boundary directly in the UI
-- circuit, live, profiler, stockpile, and simulator routes were progressively separated by intent
+- circuit, live, profiler, and simulator routes were progressively separated by intent
+- `/stockpiles` now survives only as a legacy redirect, not as an active fifth workspace
 
 ### 4. Simulator Became Pile-Centric
 
@@ -83,7 +87,7 @@ During this implementation phase, the product moved from a route scaffold into a
 
 - circuit presentation logic
 - graph layout logic
-- property display and distribution logic
+- quality display and distribution logic
 - simulator and profiler semantics
 
 ### `tests/`
@@ -97,8 +101,7 @@ During this implementation phase, the product moved from a route scaffold into a
 By the end of this phase, the product no longer reads like one generic inspector repeated five times. The routes are still evolving, but there is now a stronger distinction between:
 
 - structure
-- current dense state
-- current dense pile internals
+- current dense state for belts and piles
 - historical summary
 - pile-centered discharge reading
 
@@ -106,8 +109,8 @@ By the end of this phase, the product no longer reads like one generic inspector
 
 The next meaningful implementation effort still points toward:
 
-- deeper route differentiation where overlap remains
+- final route differentiation cleanup where overlap remains
 - continued improvement of automatic circuit placement quality
 - richer time semantics
-- richer cache-driven geometry for pile I/O overlays once the runtime contract expands
+- continued use of the current cache geometry more consistently across surfaces
 - continued conversion of major issue threads into reusable problem-topic pages

@@ -9,10 +9,9 @@ The application is intentionally split into routes that should feel necessary an
 | Route | Main Reading Mode | Time Basis | Resolution Bias | Best Used For |
 |---|---|---|---|---|
 | `Circuit` | structural | static graph context | staged topology | understanding how the modeled area is organized |
-| `Live State` | current dense runtime | latest snapshot | transport detail | seeing what is currently on tracked belts |
-| `Stockpiles` | current dense runtime | latest snapshot | internal pile detail | inspecting the inside of one current pile |
+| `Live State` | current dense runtime | latest snapshot | belt and pile detail | seeing what is currently inside tracked belts and piles |
 | `Profiler` | historical summary | selected timestamp | summarized history | comparing reduced snapshots through time |
-| `Simulator` | pile-centered mixed reading | central historical or current + current route context | discharge-route organization | following one pile into downstream reclaim structure |
+| `Simulator` | pile-centered historical reading | selected profiler timestamp | discharge-route organization | following one pile into downstream reclaim structure |
 
 ## Circuit
 
@@ -48,59 +47,31 @@ Structural reading of the modeled area.
 
 ### Purpose
 
-Dense current-state reading of transport content.
+Dense current-state reading of belt and pile content.
 
 ### Unique Evidence
 
 - current belt block strips
-- mass-weighted histograms for the selected property
+- current dense pile views for `1D`, `2D`, and `3D`
+- mass-weighted histograms for the selected quality
 - current object summaries
 
 ### Primary Controls
 
+- selected subview
 - selected object
-- selected property
-- current-belt focus
+- selected quality
+- current-belt or current-pile focus
 
 ### Use It When
 
 - you want to know what is on belts now
+- you want to inspect the latest dense internal content of one pile without leaving the live route
 - you need current transport detail rather than historical summary
 
 ### Do Not Use It As
 
-- the main internal pile inspection route
 - the main historical route
-
-## Stockpiles
-
-### Purpose
-
-Dense current-state reading of one accumulation object.
-
-### Unique Evidence
-
-- `1D`, `2D`, and `3D` pile representations
-- property-driven coloring
-- current internal occupied structure
-- near-pile feed and discharge anchor overlays
-
-### Primary Controls
-
-- selected pile
-- selected property
-- dimensional view mode
-- `3D` render mode for voxel scenes
-
-### Use It When
-
-- you need to inspect the internal distribution of one current pile
-- you want to compare the same object under different selected properties
-
-### Do Not Use It As
-
-- the main route for dense belt content
-- the main route for historical playback
 
 ## Profiler
 
@@ -112,14 +83,14 @@ Historical summarized reading through time.
 
 - historical timestamps
 - reduced summary rows, bands, or cells
-- object-level and circuit-level summarized history
+- object-level summarized history
+- selected-quality series through time
 
 ### Primary Controls
 
 - timestamp selection
-- circuit mode versus detail mode
 - selected profiled object
-- selected property
+- selected quality
 
 ### Use It When
 
@@ -148,7 +119,7 @@ Pile-centered discharge reading.
 
 - selected central pile
 - selected discharge output
-- selected property
+- selected quality
 - selected historical snapshot when available for the central object
 
 ### Use It When
@@ -170,9 +141,14 @@ Routes can share building blocks, but they should not answer the same question. 
 Shared panels are acceptable when they preserve consistent meaning:
 
 - route-basis framing
-- profiled property summaries
+- profiled quality summaries
 - mass-weighted distributions
 - cell focus detail
 - quality label formatting
+- workspace-jump links
 
 The presence of shared components does not justify duplicated route purpose.
+
+## Legacy Alias
+
+`/stockpiles` is still present only as a compatibility redirect into `/live?view=piles`. It should not be treated as a fifth active workspace when evaluating route purpose or operator flow.

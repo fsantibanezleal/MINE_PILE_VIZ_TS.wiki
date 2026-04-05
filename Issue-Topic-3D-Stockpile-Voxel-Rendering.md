@@ -19,7 +19,7 @@ Because the issue looked at first like a color-mapping problem, then a shading p
 ### Symptom A
 
 - voxels were present but rendered black or nearly black
-- changing the selected property did not produce reliable visible differences
+- changing the selected quality did not produce reliable visible differences
 
 ### Symptom B
 
@@ -44,11 +44,11 @@ Evidence gathered while the rendering path still needed work:
 
 ### Final State
 
-Categorical property rendering:
+Categorical quality rendering:
 
 ![3D stockpile categorical color result](assets/issues/2026-04/stockpile-3d-after-merged-qcat.png)
 
-Numeric property rendering:
+Numeric quality rendering:
 
 ![3D stockpile numeric color result](assets/issues/2026-04/stockpile-3d-after-merged-qnumfe.png)
 

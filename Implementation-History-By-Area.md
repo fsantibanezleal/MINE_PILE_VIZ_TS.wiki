@@ -36,19 +36,20 @@ Main implementation evolution:
 - cache loading became more defensive
 - route surfaces now degrade more gracefully when data is incomplete
 - profiler, live state, and pile content loading became more explicit about source and resolution
+- dense current pile datasets were reordered under `live/piles/`, while `/api/stockpiles/{pileId}` stayed as a legacy alias
 
 ### Product Model And Route Semantics
 
 Main direction:
 
-- the five routed views should answer different operator questions
+- the active routed views should answer different operator questions
 - shared components are acceptable, but repeated meaning is not
 
 Main implementation evolution:
 
 - `Circuit` was pulled toward structural reading
-- `Live State` became belt-first instead of behaving like a generic inspector
-- `Stockpiles` stayed focused on dense current internal content
+- `Live State` became the dense current route for both belts and piles
+- the former `Stockpiles` workspace was folded into `Live > Piles / VPiles`, while `/stockpiles` remained only as a compatibility redirect
 - `Profiler` gained a more explicit historical-summary identity
 - `Simulator` moved toward a pile-centered discharge reading instead of another pile page
 

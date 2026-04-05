@@ -1,6 +1,6 @@
 # MINE_PILE_VIZ_TS Wiki
 
-Mine Pile Visualizer is a local-first web application for exploring circuit topology, current transport state, internal stockpile structure, and historical profiler snapshots produced by a mineral tracking simulation engine.
+Mine Pile Visualizer is a local-first web application for exploring circuit topology, current dense belt and pile state, and historical profiler snapshots produced by a mineral tracking simulation engine.
 
 The wiki is organized by reading intent so different audiences can go directly to the layer they need:
 
@@ -46,10 +46,10 @@ The wiki is organized by reading intent so different audiences can go directly t
 
 | Topic | Current State |
 |---|---|
-| Active tracked version | `0.01.069` |
-| Routed workspaces | `5` |
-| Views | circuit, simulator, live state, stockpiles, profiler |
-| Stockpile dimensional support | `1D`, `2D`, `3D` |
+| Active tracked version | `1.00.001` |
+| Routed workspaces | `4` |
+| Views | circuit, simulator, live state, profiler |
+| Pile dimensional support | `1D`, `2D`, `3D` |
 | Runtime contract | JSON manifests and metadata + Arrow IPC tables |
 | Runtime mode | local-first |
 | Theme modes | dark, light |
@@ -75,10 +75,10 @@ The wiki is organized by reading intent so different audiences can go directly t
 If you are opening the project for the first time, the shortest accurate summary is:
 
 - `Circuit` is the structural reading of the modeled area
-- `Live State` is the dense current transport reading
-- `Stockpiles` is the dense current internal pile reading
+- `Live State` is the dense current reading for both belts and piles
 - `Profiler` is the historical summarized reading
 - `Simulator` is the pile-centered discharge reading
+- `/stockpiles` remains only as a compatibility redirect into `Live > Piles / VPiles`
 
 These routes share some UI building blocks, but they should not answer the same question.
 
@@ -86,8 +86,8 @@ These routes share some UI building blocks, but they should not answer the same 
 
 The current implementation direction still points toward:
 
-- deeper differentiation where routed views still overlap
+- final cleanup where routed views still overlap semantically
 - continued improvement of automatic circuit layout quality
 - richer time semantics across views
-- richer cache-driven pile I/O geometry once the runtime contract expands
+- continued consolidation of operator documentation around the four active workspaces
 - continued use of issue evidence and problem-topic pages for non-trivial debugging paths

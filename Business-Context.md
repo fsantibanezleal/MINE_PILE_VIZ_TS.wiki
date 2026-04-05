@@ -8,7 +8,7 @@ The goal is not to replace the engine. The goal is to make its outputs inspectab
 
 - circuit structure
 - current transport state
-- internal stockpile structure
+- current internal pile structure
 - historical summary evolution
 
 ## Why The Product Is Needed
@@ -38,8 +38,7 @@ These audiences overlap, but they do not need the same evidence first.
 | Route | Primary Question |
 |---|---|
 | `Circuit` | How is the modeled circuit organized structurally? |
-| `Live State` | What is moving through tracked transport objects right now? |
-| `Stockpiles` | What does the current inside of one pile look like? |
+| `Live State` | What is physically present right now inside tracked belts and piles? |
 | `Profiler` | How do summarized snapshots change through time? |
 | `Simulator` | How does one selected pile organize downstream discharge routes? |
 
@@ -48,8 +47,8 @@ These audiences overlap, but they do not need the same evidence first.
 The product is built around a progressive reading flow:
 
 1. Start with structure in `Circuit`
-2. Move to current transport state in `Live State`
-3. Inspect dense pile internals in `Stockpiles`
+2. Move to current dense state in `Live State`
+3. Stay in `Live State > Piles / VPiles` when the question becomes internal pile content
 4. Review historical summarized change in `Profiler`
 5. Use `Simulator` when one pile becomes the center of the discharge-reading problem
 
@@ -61,9 +60,20 @@ The application is meant to support decisions such as:
 
 - whether the modeled circuit structure is being interpreted correctly
 - whether the current transport picture matches expectations
-- whether the selected property distribution inside one pile looks plausible
+- whether the selected quality distribution inside one pile looks plausible
 - whether summarized historical snapshots are shifting in the expected direction
 - whether one pile's reclaim structure is being read coherently through its downstream routes
+
+## Current Route Baseline
+
+The active operator surface now has four routed workspaces:
+
+- `Circuit`
+- `Live State`
+- `Profiler`
+- `Simulator`
+
+`/stockpiles` remains only as a compatibility alias that redirects into `Live State > Piles / VPiles`. It is no longer treated as a distinct operator workspace.
 
 ## Product Principles
 

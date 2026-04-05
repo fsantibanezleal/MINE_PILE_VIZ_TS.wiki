@@ -28,7 +28,7 @@ The runtime is local-first:
 2. Server-only loaders validate runtime capabilities and resolve the first required objects.
 3. The route workspace receives typed data and handles local interaction state.
 4. Additional dense or historical payloads are loaded on demand when needed.
-5. Shared display helpers keep property labels, summaries, and distributions aligned across routes.
+5. Shared display helpers keep quality labels, summaries, and distributions aligned across routes.
 
 ## Client And Server Responsibilities
 
@@ -86,7 +86,7 @@ These components reduce drift between routes while still allowing each route to 
 
 The product already favors a few explicit performance rules:
 
-- load heavy stockpile datasets on demand
+- load heavy pile datasets on demand
 - load profiler detail on demand
 - use visible-content strategies before full dense `3D` expansion
 - rely on `instancedMesh` for dense `3D` voxel rendering

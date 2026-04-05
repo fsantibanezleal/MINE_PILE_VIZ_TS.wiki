@@ -29,7 +29,7 @@ The exact cache may evolve, but the runtime currently expects contract areas lik
 - quality definitions
 - circuit graph
 - live belt snapshots
-- current pile datasets
+- live pile datasets
 - profiler index and snapshots
 
 ## Core Runtime Objects
@@ -39,8 +39,8 @@ The exact cache may evolve, but the runtime currently expects contract areas lik
 | App manifest | dataset label, version, latest timestamp, capabilities |
 | Object registry | object identities and route references |
 | Quality definitions | display labels, kinds, ranges, category dictionaries |
-| Live snapshots | current belt and object state |
-| Stockpile datasets | dense current internal pile content |
+| Live snapshots | current dense belt and pile state |
+| Live pile datasets | dense current internal pile content under `live/piles/` |
 | Profiler index and snapshots | historical summarized views through time |
 
 ## Capability Model
@@ -55,6 +55,8 @@ Typical capability areas:
 - profiler
 
 The UI should not assume every route is always available just because one part of the cache exists.
+
+The `stockpiles` capability is still preserved in the manifest as a compatibility surface because the runtime keeps `/stockpiles` and `/api/stockpiles/{pileId}` as legacy aliases. The active operator reading model, however, treats dense current pile inspection as part of `Live State > Piles / VPiles`.
 
 ## Quality Handling
 
@@ -71,7 +73,7 @@ Mass distributions should remain mass-weighted, not count-weighted by simple rec
 
 The product uses two broad runtime families:
 
-- dense current state for live belts and current stockpiles
+- dense current state for live belts and live piles
 - summarized historical state for profiler snapshots
 
 That distinction matters because:
@@ -91,15 +93,16 @@ The product expects contract stability from the cache, including:
 - safe fallback behavior when a capability or file is unavailable
 - explicit references from registry entries to the route payloads they need
 
-## Current Known Contract Gaps
+## Current Contract Notes
 
-The current roadmap still expects richer cache support in areas such as:
+The current contract already supports:
 
-- resolved dynamic pile I/O geometry
-- pile feed and discharge footprint geometry
-- richer time-aligned downstream route history for simulator views
+- pile and virtual-pile dimensionality aligned with configuration and reporting
+- resolved pile-relative anchor coordinates
+- relative feed/discharge footprint spans through `spanX` and `spanY`
+- profiler-only simulator playback using `08_reporting`
 
-These are product directions, not failures of the current cache.
+The main remaining work is now less about missing core fields and more about keeping product interpretation and route semantics aligned with the cache that already exists.
 
 ## Operational Notes
 
