@@ -70,6 +70,15 @@ The repository now also includes explicit cache-validation commands:
 
 These commands reuse the tracked runtime contract instead of inventing a second unchecked validation path.
 
+The managed `pnpm dev` workflow now reuses that same validation surface as a startup preflight before Next.js starts.
+
+## GitHub Actions Baseline
+
+The repository now also expects GitHub Actions to run the tracked validation surface on pushes and pull requests:
+
+- `pnpm validate:build`
+- `pnpm test:e2e`
+
 ## Versioning Policy
 
 The tracked version format is fixed-width:

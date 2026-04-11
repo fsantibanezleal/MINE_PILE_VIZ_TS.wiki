@@ -26,6 +26,7 @@ During this implementation phase, the product moved from a route scaffold into a
 | `1.00.006` | local development and validation workflows became repo-managed and explicitly documented |
 | `1.00.007` | occupied-port feedback in the managed local workflow became explicit and test-backed |
 | `1.00.008` | app-ready cache validation became a first-class repository workflow |
+| `1.00.009` | startup preflight and CI became part of the tracked repository baseline |
 
 ## Major Product Themes
 
@@ -78,6 +79,7 @@ During this implementation phase, the product moved from a route scaffold into a
 - combined validation helpers now expose quick, build-level, and full browser-backed validation paths
 - occupied-port feedback now identifies the blocking PID and process name when the platform can resolve them
 - cache validation now has repo-owned commands that reuse the tracked runtime contract instead of relying on route entry for discovery
+- startup now reuses cache validation before Next.js starts, and GitHub Actions now enforces the tracked validation surface remotely
 
 ## Repository Areas Touched Most Heavily
 

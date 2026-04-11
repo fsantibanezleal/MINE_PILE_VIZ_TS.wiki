@@ -21,6 +21,7 @@
 - [3D Stockpile Voxel Rendering And Color Visibility](Issue-Topic-3D-Stockpile-Voxel-Rendering)
 - [Managed Local Dev Server Workflow](Issue-Topic-Managed-Local-Dev-Server-Workflow)
 - [App-Ready Cache Validation Workflow](Issue-Topic-App-Ready-Cache-Validation)
+- [Startup Cache Preflight](Issue-Topic-Startup-Cache-Preflight)
 
 ## Evolution
 
