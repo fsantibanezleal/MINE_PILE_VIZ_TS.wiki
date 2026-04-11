@@ -46,7 +46,7 @@ The wiki is organized by reading intent so different audiences can go directly t
 
 | Topic | Current State |
 |---|---|
-| Active tracked version | `1.00.006` |
+| Active tracked version | `1.00.007` |
 | Routed workspaces | `4` |
 | Views | circuit, simulator, live state, profiler |
 | Pile dimensional support | `1D`, `2D`, `3D` |

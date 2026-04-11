@@ -61,6 +61,8 @@ Preferred commands:
 
 This exists to reduce ambiguous duplicated-dev-server states and to keep recovery explicit inside the repository itself.
 
+The current workflow also reports the blocking PID and, when available, the blocking process name when the default local port is occupied by a different process.
+
 ## Versioning Policy
 
 The tracked version format is fixed-width:

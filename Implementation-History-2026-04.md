@@ -24,6 +24,7 @@ During this implementation phase, the product moved from a route scaffold into a
 | `1.00.000` | first stable release baseline was declared and validated end to end |
 | `1.00.001` | the former `Stockpiles` route was absorbed into `Live > Piles / VPiles` and retained only as a compatibility alias |
 | `1.00.006` | local development and validation workflows became repo-managed and explicitly documented |
+| `1.00.007` | occupied-port feedback in the managed local workflow became explicit and test-backed |
 
 ## Major Product Themes
 
@@ -74,6 +75,7 @@ During this implementation phase, the product moved from a route scaffold into a
 - `pnpm dev` moved away from raw `next dev` and into a repo-managed launcher
 - local duplicated-server recovery became a documented repository command path instead of an ad-hoc terminal workaround
 - combined validation helpers now expose quick, build-level, and full browser-backed validation paths
+- occupied-port feedback now identifies the blocking PID and process name when the platform can resolve them
 
 ## Repository Areas Touched Most Heavily
 
