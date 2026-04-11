@@ -19,6 +19,7 @@
 
 - [Issue Topics](Issue-Topics)
 - [3D Stockpile Voxel Rendering And Color Visibility](Issue-Topic-3D-Stockpile-Voxel-Rendering)
+- [Managed Local Dev Server Workflow](Issue-Topic-Managed-Local-Dev-Server-Workflow)
 
 ## Evolution
 

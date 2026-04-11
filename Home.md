@@ -46,7 +46,7 @@ The wiki is organized by reading intent so different audiences can go directly t
 
 | Topic | Current State |
 |---|---|
-| Active tracked version | `1.00.001` |
+| Active tracked version | `1.00.006` |
 | Routed workspaces | `4` |
 | Views | circuit, simulator, live state, profiler |
 | Pile dimensional support | `1D`, `2D`, `3D` |
@@ -91,3 +91,4 @@ The current implementation direction still points toward:
 - richer time semantics across views
 - continued consolidation of operator documentation around the four active workspaces
 - continued use of issue evidence and problem-topic pages for non-trivial debugging paths
+- continued improvement of repo-owned local development and validation workflows

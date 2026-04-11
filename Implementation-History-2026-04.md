@@ -23,6 +23,7 @@ During this implementation phase, the product moved from a route scaffold into a
 | `0.01.069` | visible colored voxel rendering was restored through merged geometry rather than fragile instance coloring |
 | `1.00.000` | first stable release baseline was declared and validated end to end |
 | `1.00.001` | the former `Stockpiles` route was absorbed into `Live > Piles / VPiles` and retained only as a compatibility alias |
+| `1.00.006` | local development and validation workflows became repo-managed and explicitly documented |
 
 ## Major Product Themes
 
@@ -67,6 +68,12 @@ During this implementation phase, the product moved from a route scaffold into a
 - relevant issues now capture screenshots or concrete visual evidence when the failure is graphical
 - problem-topic pages in the wiki preserve reasoning paths, not only final outcomes
 - debugging history is now treated as reusable project knowledge instead of disposable conversation
+
+### 7. Repository Operability Became More Explicit
+
+- `pnpm dev` moved away from raw `next dev` and into a repo-managed launcher
+- local duplicated-server recovery became a documented repository command path instead of an ad-hoc terminal workaround
+- combined validation helpers now expose quick, build-level, and full browser-backed validation paths
 
 ## Repository Areas Touched Most Heavily
 
@@ -114,3 +121,4 @@ The next meaningful implementation effort still points toward:
 - richer time semantics
 - continued use of the current cache geometry more consistently across surfaces
 - continued conversion of major issue threads into reusable problem-topic pages
+- continued hardening of local developer workflows when repeated friction appears in normal repository use

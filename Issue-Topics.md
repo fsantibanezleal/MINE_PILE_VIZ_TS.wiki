@@ -42,6 +42,7 @@ Each topic page should follow a similar shape:
 | Topic | Main Surface | Status | Notes |
 |---|---|---|---|
 | [3D Stockpile Voxel Rendering And Color Visibility](Issue-Topic-3D-Stockpile-Voxel-Rendering) | `3D` pile views | resolved | Captures the black-voxel and invisible-voxel debugging path |
+| [Managed Local Dev Server Workflow](Issue-Topic-Managed-Local-Dev-Server-Workflow) | local repository operation | resolved | Captures the duplicated `next dev` ambiguity and the repo-managed recovery flow |
 
 ## Relationship To The Repository
 

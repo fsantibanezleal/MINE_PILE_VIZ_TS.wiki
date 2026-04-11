@@ -39,7 +39,27 @@ The baseline validation commands are:
 - `pnpm build`
 - `pnpm test:e2e`
 
+The repository now also exposes combined helpers:
+
+- `pnpm validate`
+- `pnpm validate:build`
+- `pnpm validate:full`
+
 Not every slice needs the full browser suite, but route or rendering changes should keep the most relevant end-to-end coverage in mind.
+
+## Local Dev Server Workflow
+
+The repository now treats the local Next.js server as a repo-managed workflow rather than as a raw terminal convention.
+
+Preferred commands:
+
+- `pnpm dev`
+- `pnpm dev:status`
+- `pnpm dev:stop`
+- `pnpm dev:restart`
+- `pnpm dev:raw`
+
+This exists to reduce ambiguous duplicated-dev-server states and to keep recovery explicit inside the repository itself.
 
 ## Versioning Policy
 

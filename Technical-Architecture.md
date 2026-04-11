@@ -92,6 +92,16 @@ The product already favors a few explicit performance rules:
 - rely on `instancedMesh` for dense `3D` voxel rendering
 - keep route pages server-light until the user asks for heavier detail
 
+## Local Operability Layer
+
+The repository now also includes a small local-operability layer around development and validation:
+
+- a repo-managed `pnpm dev` entry point
+- explicit `status`, `stop`, and `restart` commands for the local dev server
+- combined validation helpers for quick and full repository checks
+
+This is not product runtime architecture, but it is now part of the repository architecture because it directly shapes how the tracked codebase is operated and validated.
+
 ## Error Handling Strategy
 
 The runtime is expected to degrade safely when cache data is missing or partial:
