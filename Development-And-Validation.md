@@ -67,10 +67,21 @@ The repository now also includes explicit cache-validation commands:
 
 - `pnpm cache:check`
 - `pnpm cache:check:deep`
+- `pnpm cache:rebuild`
+- `pnpm validate:real-data`
 
 These commands reuse the tracked runtime contract instead of inventing a second unchecked validation path.
 
 The managed `pnpm dev` workflow now reuses that same validation surface as a startup preflight before Next.js starts.
+
+The rebuild path is now also repo-managed:
+
+- `pnpm cache:rebuild` regenerates the app-ready cache from raw local data
+- `--root` can redirect the generated cache target
+- `--raw-root` can redirect the raw dataset source
+- `PYTHON_BIN` can force one Python launcher
+- `REFERENCE_ROOT` can point to the reference source tree when the raw model state needs the external `mineral_tracking` module
+- `scripts/generate_actual_cache.requirements.txt` records the Python package baseline for the exporter
 
 ## GitHub Actions Baseline
 
@@ -78,6 +89,12 @@ The repository now also expects GitHub Actions to run the tracked validation sur
 
 - `pnpm validate:build`
 - `pnpm test:e2e`
+
+For real private datasets, the repository now also tracks one manual self-hosted workflow:
+
+- `.github/workflows/real-data-cache.yml`
+
+That workflow rebuilds the app-ready cache from the configured raw-data root and then runs the deep cache contract check against the regenerated output.
 
 ## Versioning Policy
 

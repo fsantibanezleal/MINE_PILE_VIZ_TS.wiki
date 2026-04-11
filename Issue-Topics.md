@@ -45,6 +45,7 @@ Each topic page should follow a similar shape:
 | [Managed Local Dev Server Workflow](Issue-Topic-Managed-Local-Dev-Server-Workflow) | local repository operation | resolved | Captures the duplicated `next dev` ambiguity and the repo-managed recovery flow |
 | [App-Ready Cache Validation Workflow](Issue-Topic-App-Ready-Cache-Validation) | local runtime contract | resolved | Captures the move from route-discovered cache failures to repo-owned cache validation |
 | [Startup Cache Preflight](Issue-Topic-Startup-Cache-Preflight) | local startup path | resolved | Captures the move from optional cache validation into the default managed `pnpm dev` workflow |
+| [Real-Data Cache Rebuild And Validation Workflow](Issue-Topic-Real-Data-Cache-Rebuild-And-Validation-Workflow) | local exporter + self-hosted validation | resolved | Captures the tracked rebuild path, Windows Python-resolution pitfall, and reference-repo dependency surfaced by the real exporter |
 
 ## Relationship To The Repository
 
