@@ -63,6 +63,13 @@ This exists to reduce ambiguous duplicated-dev-server states and to keep recover
 
 The current workflow also reports the blocking PID and, when available, the blocking process name when the default local port is occupied by a different process.
 
+The repository now also includes explicit cache-validation commands:
+
+- `pnpm cache:check`
+- `pnpm cache:check:deep`
+
+These commands reuse the tracked runtime contract instead of inventing a second unchecked validation path.
+
 ## Versioning Policy
 
 The tracked version format is fixed-width:

@@ -25,6 +25,7 @@ During this implementation phase, the product moved from a route scaffold into a
 | `1.00.001` | the former `Stockpiles` route was absorbed into `Live > Piles / VPiles` and retained only as a compatibility alias |
 | `1.00.006` | local development and validation workflows became repo-managed and explicitly documented |
 | `1.00.007` | occupied-port feedback in the managed local workflow became explicit and test-backed |
+| `1.00.008` | app-ready cache validation became a first-class repository workflow |
 
 ## Major Product Themes
 
@@ -76,6 +77,7 @@ During this implementation phase, the product moved from a route scaffold into a
 - local duplicated-server recovery became a documented repository command path instead of an ad-hoc terminal workaround
 - combined validation helpers now expose quick, build-level, and full browser-backed validation paths
 - occupied-port feedback now identifies the blocking PID and process name when the platform can resolve them
+- cache validation now has repo-owned commands that reuse the tracked runtime contract instead of relying on route entry for discovery
 
 ## Repository Areas Touched Most Heavily
 
