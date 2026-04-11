@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1020" height="520" viewBox="0 0 1020 520" role="img" aria-labelledby="title desc">
+  <title id="title">App-ready Cache Layout</title>
+  <desc id="desc">High-level app-ready cache layout and the relationship between manifest, live, profiler, and circuit areas.</desc>
+  <rect width="1020" height="520" fill="#f6f8fb"/>
+
+  <rect x="30" y="30" width="960" height="460" rx="20" fill="#ffffff" stroke="#355d8c" stroke-width="2"/>
+  <text x="70" y="70" font-family="Consolas, Courier New, monospace" font-size="28" fill="#10253f">app-data/v1/</text>
+
+  <text x="90" y="120" font-family="Consolas, Courier New, monospace" font-size="22" fill="#355d8c">manifest.json</text>
+  <text x="90" y="150" font-family="Consolas, Courier New, monospace" font-size="22" fill="#355d8c">qualities.json</text>
+  <text x="90" y="180" font-family="Consolas, Courier New, monospace" font-size="22" fill="#355d8c">registry.json</text>
+  <text x="90" y="210" font-family="Consolas, Courier New, monospace" font-size="22" fill="#355d8c">circuit.json</text>
+
+  <text x="90" y="270" font-family="Consolas, Courier New, monospace" font-size="22" fill="#355d8c">live/</text>
+  <text x="130" y="300" font-family="Consolas, Courier New, monospace" font-size="20" fill="#4f647d">object-summaries.json</text>
+  <text x="130" y="328" font-family="Consolas, Courier New, monospace" font-size="20" fill="#4f647d">belts/*.arrow</text>
+  <text x="130" y="356" font-family="Consolas, Courier New, monospace" font-size="20" fill="#4f647d">piles/{objectId}/meta.json</text>
+  <text x="130" y="384" font-family="Consolas, Courier New, monospace" font-size="20" fill="#4f647d">piles/{objectId}/cells.arrow</text>
+  <text x="130" y="412" font-family="Consolas, Courier New, monospace" font-size="20" fill="#4f647d">piles/{objectId}/surface.arrow</text>
+
+  <text x="560" y="270" font-family="Consolas, Courier New, monospace" font-size="22" fill="#355d8c">profiler/</text>
+  <text x="600" y="300" font-family="Consolas, Courier New, monospace" font-size="20" fill="#4f647d">index.json</text>
+  <text x="600" y="328" font-family="Consolas, Courier New, monospace" font-size="20" fill="#4f647d">summary.arrow</text>
+  <text x="600" y="356" font-family="Consolas, Courier New, monospace" font-size="20" fill="#4f647d">objects/{objectId}/manifest.json</text>
+  <text x="600" y="384" font-family="Consolas, Courier New, monospace" font-size="20" fill="#4f647d">objects/{objectId}/snapshots/*.arrow</text>
+
+  <rect x="545" y="95" width="365" height="105" rx="14" fill="#eef5ff" stroke="#7ea3d0"/>
+  <text x="565" y="126" font-family="Segoe UI, Arial, sans-serif" font-size="18" fill="#10253f">Registry links routes to payloads:</text>
+  <text x="565" y="154" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#355d8c">liveRef -> live/belts/*.arrow</text>
+  <text x="565" y="178" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#355d8c">livePileRef -> live/piles/{objectId}/meta.json</text>
+
+  <rect x="545" y="418" width="365" height="50" rx="14" fill="#fff7ea" stroke="#d3a454"/>
+  <text x="565" y="448" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#7f4a14">Manifest capabilities gate which route families the UI treats as safe.</text>
+</svg>

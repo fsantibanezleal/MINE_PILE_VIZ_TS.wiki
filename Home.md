@@ -8,6 +8,7 @@ The wiki is organized by reading intent so different audiences can go directly t
 - [Functional Views](Functional-Views)
 - [Technical Architecture](Technical-Architecture)
 - [Runtime And Data Contract](Runtime-And-Data-Contract)
+- [Computation And Visualization Semantics](Computation-And-Visualization-Semantics)
 - [Rendering Stack And Licensing](Rendering-Stack-And-Licensing)
 - [Repository Structure](Repository-Structure)
 - [Development And Validation](Development-And-Validation)
@@ -27,8 +28,9 @@ The wiki is organized by reading intent so different audiences can go directly t
 
 1. [Technical Architecture](Technical-Architecture)
 2. [Runtime And Data Contract](Runtime-And-Data-Contract)
-3. [Rendering Stack And Licensing](Rendering-Stack-And-Licensing)
-4. [Repository Structure](Repository-Structure)
+3. [Computation And Visualization Semantics](Computation-And-Visualization-Semantics)
+4. [Rendering Stack And Licensing](Rendering-Stack-And-Licensing)
+5. [Repository Structure](Repository-Structure)
 
 ### Contributor Reading
 

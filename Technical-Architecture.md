@@ -30,6 +30,17 @@ The runtime is local-first:
 4. Additional dense or historical payloads are loaded on demand when needed.
 5. Shared display helpers keep quality labels, summaries, and distributions aligned across routes.
 
+## Runtime Boundary Diagram
+
+![Runtime boundary and maintenance rebuild path](assets/diagrams/runtime-boundary.svg)
+
+This diagram matters because it makes one repository boundary explicit:
+
+- normal runtime reads only the app-ready cache
+- maintenance rebuild is a separate, intentional workflow
+
+That distinction is important when debugging route behavior. If a route fails because a cache file is missing, the runtime fix is not "teach the route to read `data/` directly". The fix is to repair or rebuild the app-ready cache.
+
 ## Client And Server Responsibilities
 
 ### Server-Side
@@ -67,6 +78,38 @@ Circuit placement is intentionally split between:
 - diagram-specific graph framing in `lib/graph-layout.ts`
 
 This keeps layout reasoning separate from actual render surfaces, so `Diagram`, `Illustration 2D`, and `Illustration 3D` can share one evolving spatial model.
+
+## Architectural Tension Points
+
+The architecture intentionally carries a few tensions instead of hiding them:
+
+### Dense Versus Summarized Evidence
+
+- live views want high-resolution current block or cell detail
+- profiler views want reduced historical reading through time
+- simulator views want pile-centered historical route context
+
+Those are not the same payload family, so the server layer and route layer must keep the distinction explicit.
+
+### Shared Building Blocks Versus Route Identity
+
+The product reuses panels and helpers heavily, but only where the meaning remains stable.
+
+This is why the architecture prefers:
+
+- shared quality display helpers
+- shared histogram semantics
+- shared pile `3D` rendering primitives
+
+but still keeps route orchestration separate.
+
+### Runtime Contract Versus Raw Exporter
+
+The repo now tracks the cache rebuild path, but runtime still treats the app-ready cache as the only normal input. This keeps the product honest:
+
+- operators use the runtime contract
+- maintainers can also rebuild the cache when needed
+- the route layer does not silently grow raw-data knowledge
 
 ## Shared UI And Logic Building Blocks
 

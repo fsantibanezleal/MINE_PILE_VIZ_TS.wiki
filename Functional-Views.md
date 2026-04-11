@@ -13,6 +13,19 @@ The application is intentionally split into routes that should feel necessary an
 | `Profiler` | historical summary | selected timestamp | summarized history | comparing reduced snapshots through time |
 | `Simulator` | pile-centered historical reading | selected profiler timestamp | discharge-route organization | following one pile into downstream reclaim structure |
 
+## Reading Flow Diagram
+
+![Suggested route reading flow](assets/diagrams/route-reading-flow.svg)
+
+This is not a hard workflow lock. It is a recommended reading sequence:
+
+1. understand the circuit structure
+2. inspect dense current state
+3. inspect historical change
+4. inspect one pile-centered discharge route
+
+That ordering matters because it reduces the chance of reading the simulator or profiler as if they were just alternative ways to see the same thing.
+
 ## Circuit
 
 ### Purpose
@@ -135,6 +148,17 @@ Pile-centered discharge reading.
 ## Cross-Route Principle
 
 Routes can share building blocks, but they should not answer the same question. Shared components are acceptable only when the surrounding evidence and decision intent remain route-specific.
+
+## Why Route Separation Matters
+
+The route split is part of the product model, not only part of the URL structure.
+
+If route purposes collapse, several failures follow:
+
+- the operator sees the same summary repeated in different places
+- dense current state and historical summary become hard to distinguish
+- the simulator becomes a second stockpile viewer instead of a reclaim-route reader
+- circuit reading loses its value as a structural-first page
 
 ## Shared Components Across Views
 

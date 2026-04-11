@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="420" viewBox="0 0 1100 420" role="img" aria-labelledby="title desc">
+  <title id="title">Runtime Boundary</title>
+  <desc id="desc">High-level runtime flow from raw local data through the app-ready cache into server loaders and client workspaces.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#355d8c" />
+    </marker>
+  </defs>
+  <rect width="1100" height="420" fill="#f6f8fb"/>
+  <rect x="40" y="120" width="180" height="110" rx="16" fill="#ffffff" stroke="#355d8c" stroke-width="2"/>
+  <text x="130" y="155" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="24" fill="#10253f">Raw local data</text>
+  <text x="130" y="188" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#355d8c">data/</text>
+  <text x="130" y="214" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#4f647d">conf, 06_models, 08_reporting</text>
+
+  <rect x="290" y="90" width="230" height="170" rx="16" fill="#ffffff" stroke="#355d8c" stroke-width="2"/>
+  <text x="405" y="128" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="24" fill="#10253f">App-ready cache</text>
+  <text x="405" y="160" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#355d8c">.local/app-data/v1/</text>
+  <text x="405" y="188" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#4f647d">manifest, registry, circuit</text>
+  <text x="405" y="212" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#4f647d">live/belts, live/piles</text>
+  <text x="405" y="236" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#4f647d">profiler/index, profiler/snapshots</text>
+
+  <rect x="590" y="90" width="220" height="170" rx="16" fill="#ffffff" stroke="#355d8c" stroke-width="2"/>
+  <text x="700" y="128" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="24" fill="#10253f">Server loaders</text>
+  <text x="700" y="160" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#355d8c">lib/server/</text>
+  <text x="700" y="188" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#4f647d">contract validation</text>
+  <text x="700" y="212" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#4f647d">route-safe shaping</text>
+  <text x="700" y="236" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#4f647d">typed availability errors</text>
+
+  <rect x="880" y="40" width="170" height="68" rx="14" fill="#ffffff" stroke="#355d8c" stroke-width="2"/>
+  <text x="965" y="82" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="22" fill="#10253f">/circuit</text>
+
+  <rect x="880" y="126" width="170" height="68" rx="14" fill="#ffffff" stroke="#355d8c" stroke-width="2"/>
+  <text x="965" y="168" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="22" fill="#10253f">/live</text>
+
+  <rect x="880" y="212" width="170" height="68" rx="14" fill="#ffffff" stroke="#355d8c" stroke-width="2"/>
+  <text x="965" y="254" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="22" fill="#10253f">/profiler</text>
+
+  <rect x="880" y="298" width="170" height="68" rx="14" fill="#ffffff" stroke="#355d8c" stroke-width="2"/>
+  <text x="965" y="340" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="22" fill="#10253f">/simulator</text>
+
+  <line x1="220" y1="175" x2="290" y2="175" stroke="#355d8c" stroke-width="4" marker-end="url(#arrow)"/>
+  <line x1="520" y1="175" x2="590" y2="175" stroke="#355d8c" stroke-width="4" marker-end="url(#arrow)"/>
+  <line x1="810" y1="175" x2="880" y2="74" stroke="#355d8c" stroke-width="3" marker-end="url(#arrow)"/>
+  <line x1="810" y1="175" x2="880" y2="160" stroke="#355d8c" stroke-width="3" marker-end="url(#arrow)"/>
+  <line x1="810" y1="175" x2="880" y2="246" stroke="#355d8c" stroke-width="3" marker-end="url(#arrow)"/>
+  <line x1="810" y1="175" x2="880" y2="332" stroke="#355d8c" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <text x="554" y="68" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="18" fill="#7f4a14">runtime consumes cache only</text>
+  <text x="164" y="272" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="16" fill="#7f4a14">maintenance rebuild path</text>
+  <line x1="130" y1="230" x2="130" y2="300" stroke="#c88719" stroke-width="3"/>
+  <line x1="130" y1="300" x2="405" y2="300" stroke="#c88719" stroke-width="3" marker-end="url(#arrow)"/>
+  <text x="290" y="324" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#7f4a14">pnpm cache:rebuild / validate:real-data</text>
+</svg>

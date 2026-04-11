@@ -53,6 +53,19 @@ The current evaluation assumes that `MIT`-licensed libraries are acceptable for 
   - used for: circuit placement, color mapping, quality formatting, and distribution logic
   - why: those rules depend on product-specific semantics and therefore should stay under direct project control rather than being delegated to a generic rendering package
 
+## Where Rendering Stops Being Purely Graphical
+
+Several surfaces in this product are not "just rendered"; they are computed before they are rendered.
+
+Examples:
+
+- a numerical histogram is mass-weighted, not count-weighted
+- a categorical dominant value is selected by represented mass, not by numeric average
+- a `Top Surface` pile view computes one visible height per occupied `(x, y)` column before drawing the surface
+- vertical compression in pile `3D` views changes rendered geometry without changing the represented pile footprint or quality values
+
+That is why rendering decisions and semantic decisions cannot be documented independently here. The main equations and transformations are captured in [Computation And Visualization Semantics](Computation-And-Visualization-Semantics).
+
 ## Practical Conclusion
 
 The product does not rely on one rendering technology for every surface. Instead, it uses:

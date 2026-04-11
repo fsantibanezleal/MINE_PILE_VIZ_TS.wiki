@@ -11,6 +11,7 @@
 
 - [Technical Architecture](Technical-Architecture)
 - [Runtime And Data Contract](Runtime-And-Data-Contract)
+- [Computation And Visualization Semantics](Computation-And-Visualization-Semantics)
 - [Rendering Stack And Licensing](Rendering-Stack-And-Licensing)
 - [Repository Structure](Repository-Structure)
 - [Development And Validation](Development-And-Validation)

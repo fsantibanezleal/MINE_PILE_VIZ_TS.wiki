@@ -32,6 +32,17 @@ The exact cache may evolve, but the runtime currently expects contract areas lik
 - live pile datasets
 - profiler index and snapshots
 
+## Contract Layout Diagram
+
+![App-ready cache layout](assets/diagrams/cache-contract-layout.svg)
+
+The diagram is intentionally high-level. The point is not to reproduce every file name, but to keep the major contract surfaces explicit:
+
+- top-level metadata and routing files
+- dense live payloads
+- summarized profiler payloads
+- registry references that connect object ids to route-specific data files
+
 ## Core Runtime Objects
 
 | Contract Area | Purpose |
@@ -69,6 +80,30 @@ Categorical values are treated as categories, not as arbitrary numeric values. W
 
 Mass distributions should remain mass-weighted, not count-weighted by simple record frequency.
 
+## Mathematical Semantics
+
+The runtime contract is not only a file contract; it is also a semantic contract.
+
+### Numerical weighted mean
+
+```text
+q_bar = (sum of (m_i * q_i)) / (sum of m_i)
+```
+
+### Dominant categorical value
+
+```text
+c_star = argmax_k (sum of m_i where c_i = k)
+```
+
+### Numerical histogram bin mass
+
+```text
+H_k = sum of (m_i * 1[q_i belongs to bin k])
+```
+
+Those same semantics are explained more fully in [Computation And Visualization Semantics](Computation-And-Visualization-Semantics).
+
 ## Dense Versus Summarized State
 
 The product uses two broad runtime families:
@@ -101,6 +136,7 @@ The current contract already supports:
 - resolved pile-relative anchor coordinates
 - relative feed/discharge footprint spans through `spanX` and `spanY`
 - profiler-only simulator playback using `08_reporting`
+- repo-managed rebuild and real-data cache validation through tracked maintenance workflows
 
 The main remaining work is now less about missing core fields and more about keeping product interpretation and route semantics aligned with the cache that already exists.
 
