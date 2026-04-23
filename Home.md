@@ -48,7 +48,7 @@ The wiki is organized by reading intent so different audiences can go directly t
 
 | Topic | Current State |
 |---|---|
-| Active tracked version | `1.00.014` |
+| Active tracked version | `1.00.015` |
 | Routed workspaces | `4` |
 | Views | circuit, simulator, live state, profiler |
 | Pile dimensional support | `1D`, `2D`, `3D` |
@@ -80,6 +80,7 @@ If you are opening the project for the first time, the shortest accurate summary
 - `Live State` is the dense current reading for both belts and piles, including simultaneous direct-feeder evidence under multi-output piles
 - `Profiler` is the historical summarized reading
 - `Simulator` is the pile-centered discharge reading driven by generated `sims` steps, with all direct feeder outputs visible together under the pile
+- `Diagnostics` is a maintenance-facing runtime status surface, not a fifth operator workspace
 - each active workspace now also exposes one compact reading-notes block so color, geometry, and evidence basis stay explicit inside the route itself
 - `/stockpiles` remains only as a compatibility redirect into `Live > Piles / VPiles`
 

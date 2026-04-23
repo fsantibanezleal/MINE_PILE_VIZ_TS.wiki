@@ -4,6 +4,8 @@
 
 The application is intentionally split into routes that should feel necessary and non-redundant.
 
+There is also one auxiliary maintenance route, `/diagnostics`, but it is not treated as another operator workspace. It exists to expose runtime and cache status inside the app without polluting the main reading flow.
+
 ## Route Comparison
 
 | Route | Main Reading Mode | Time Basis | Resolution Bias | Best Used For |
@@ -183,6 +185,30 @@ Shared panels are acceptable when they preserve consistent meaning:
 - workspace-jump links
 
 The presence of shared components does not justify duplicated route purpose.
+
+## Diagnostics
+
+### Purpose
+
+Runtime and dataset-status inspection.
+
+### Unique Evidence
+
+- active dataset label
+- repo version versus cache version
+- cache root
+- capability flags
+- loader-based runtime contract health from the same server path used by cache checks
+
+### Use It When
+
+- you need to confirm which cache is currently loaded
+- you need to inspect whether the current runtime contract is healthy without leaving the app
+
+### Do Not Use It As
+
+- a primary operator route
+- a replacement for terminal-side validation when a deeper rebuild or recovery workflow is required
 
 ## Legacy Alias
 

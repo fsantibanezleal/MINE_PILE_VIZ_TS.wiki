@@ -22,6 +22,8 @@ The runtime is local-first:
 - the default cache root is `.local/app-data/v1/`
 - `APP_DATA_ROOT` can override the cache location
 
+The product now also exposes one in-app diagnostics surface. That route is still part of the same runtime boundary: it reads the same cache and uses the same server-side loaders and cache-check service instead of inventing a parallel metadata source.
+
 ## High-Level Data Flow
 
 1. The route page loads app-ready manifest and registry data on the server.
@@ -50,6 +52,7 @@ That distinction is important when debugging route behavior. If a route fails be
 - capability enforcement
 - initial route-safe loading
 - typed error shaping
+- diagnostics status aggregation through the existing cache-check service
 
 ### Client-Side
 

@@ -32,6 +32,7 @@ During this implementation phase, the product moved from a route scaffold into a
 | `1.00.012` | active workspaces gained explicit reading notes and the repo gained a local PowerShell startup helper |
 | `1.00.013` | live piles and simulator gained simultaneous direct feeder evidence for multi-output pile reading |
 | `1.00.014` | simulator moved from browser-side projection to cache-driven `sims` playback with simultaneous feeder columns |
+| `1.00.015` | the app gained a dedicated diagnostics surface for runtime, dataset, and cache-contract status |
 
 ## Major Product Themes
 
@@ -109,6 +110,12 @@ During this implementation phase, the product moved from a route scaffold into a
 - the repo-managed `pnpm dev` workflow remains the main path
 - a local PowerShell wrapper now exists under `scripts/local/` for developers who want one explicit startup command with optional cache-root override and dry-run verification
 - that helper does not replace the repo-managed workflow; it wraps it more explicitly for local manual use
+
+### 11. Runtime Status Became Visible Inside The App
+
+- the repository already had terminal-side cache validation, but the UI did not expose which cache or dataset was actually active
+- `/diagnostics` now exposes dataset label, repo/cache version, cache root, capability flags, and loader-based contract health directly inside the app
+- that surface stays intentionally separate from the operator workspaces so the main route set does not get noisier
 
 ## Repository Areas Touched Most Heavily
 

@@ -78,6 +78,8 @@ The repository now also includes explicit cache-validation commands:
 
 These commands reuse the tracked runtime contract instead of inventing a second unchecked validation path.
 
+The application itself now exposes a lighter runtime-status view at `/diagnostics`. That route is not a replacement for terminal-side validation, but it does let maintainers confirm cache identity, version alignment, and loader-based contract health from inside the web app.
+
 The managed `pnpm dev` workflow now reuses that same validation surface as a startup preflight before Next.js starts.
 
 The rebuild path is now also repo-managed:
