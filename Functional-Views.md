@@ -11,7 +11,7 @@ The application is intentionally split into routes that should feel necessary an
 | `Circuit` | structural | static graph context | staged topology | understanding how the modeled area is organized |
 | `Live State` | current dense runtime | latest snapshot | belt and pile detail | seeing what is currently inside tracked belts and piles, including simultaneous direct feeder outputs under multi-output piles |
 | `Profiler` | historical summary | selected timestamp | summarized history | comparing reduced snapshots through time |
-| `Simulator` | pile-centered historical reading | selected profiler timestamp | discharge-route organization | following one pile into downstream reclaim structure while keeping all direct feeder outputs visible together |
+| `Simulator` | pile-centered simulated discharge reading | latest real pile state + generated future sim steps | one pile plus simultaneous feeder columns | following one pile through future discharge while keeping every configured feeder visible together |
 
 ## Reading Flow Diagram
 
@@ -22,7 +22,7 @@ This is not a hard workflow lock. It is a recommended reading sequence:
 1. understand the circuit structure
 2. inspect dense current state
 3. inspect historical change
-4. inspect one pile-centered discharge route
+4. inspect one pile-centered discharge scenario
 
 That ordering matters because it reduces the chance of reading the simulator or profiler as if they were just alternative ways to see the same thing.
 
@@ -131,29 +131,29 @@ Pile-centered discharge reading.
 ### Unique Evidence
 
 - one pile or virtual pile kept at the center
-- configured discharge-route organization
-- simultaneous direct feeder evidence cards for every configured output of the selected route anchor
-- downstream route context grouped by active output
-- central object history where available
-- profiler-only time basis for route playback, without silent live fallback as the primary reading mode
-- workspace-level reading notes that separate route-anchor geometry from active-route histogram evidence
+- generated future steps loaded from the `sims` folder of the reporting cache
+- simultaneous direct feeder evidence cards for every configured output of the selected pile
+- read-only discharge-rate context already defined by the generated scenario
+- central object simulation playback without per-feeder tab switching
+- workspace-level reading notes that separate the simulated pile state from the simulated feeder outputs
 
 ### Primary Controls
 
 - selected central pile
-- selected discharge output
 - selected quality
-- selected historical snapshot when available for the central object
+- play / pause / reset
+- selected simulation step
 
 ### Use It When
 
-- the main question is about one pile and its reclaim structure
-- you want downstream route context from a pile-centric point of view
+- the main question is what material would leave each feeder if the generated discharge scenario continues
+- you want to compare the simulated pile state against all feeder columns at the same time
 
 ### Do Not Use It As
 
 - the broadest structural route
 - the pure current-belt inspection route
+- a place to edit discharge rates interactively, because those rates already belong to the generated scenario inputs
 
 ## Cross-Route Principle
 

@@ -89,7 +89,7 @@ The architecture intentionally carries a few tensions instead of hiding them:
 
 - live views want high-resolution current block or cell detail
 - profiler views want reduced historical reading through time
-- simulator views want pile-centered historical route context
+- simulator views want pile-centered future-step reading from generated `sims` payloads plus simultaneous feeder-output columns
 
 Those are not the same payload family, so the server layer and route layer must keep the distinction explicit.
 

@@ -136,6 +136,9 @@ The current contract already supports:
 - resolved pile-relative anchor coordinates
 - relative feed/discharge footprint spans through `spanX` and `spanY`
 - profiler-only simulator playback using `08_reporting`
+- simulator object manifests plus per-step payloads under `simulator/objects/<objectId>/steps/<snapshotId>/`
+- simulator step discovery from `data/08_reporting/<object>/<dimension>/sims` at the same level as `history`
+- generated simultaneous feeder-output snapshots for each simulator step, so the web app reads one pile step plus all configured feeder columns from the cache instead of re-projecting them in the browser
 - repo-managed rebuild and real-data cache validation through tracked maintenance workflows
 
 The main remaining work is now less about missing core fields and more about keeping product interpretation and route semantics aligned with the cache that already exists.

@@ -31,6 +31,7 @@ During this implementation phase, the product moved from a route scaffold into a
 | `1.00.011` | full-circuit `3D` startup view moved to an oblique 45-degree reading angle |
 | `1.00.012` | active workspaces gained explicit reading notes and the repo gained a local PowerShell startup helper |
 | `1.00.013` | live piles and simulator gained simultaneous direct feeder evidence for multi-output pile reading |
+| `1.00.014` | simulator moved from browser-side projection to cache-driven `sims` playback with simultaneous feeder columns |
 
 ## Major Product Themes
 
@@ -65,6 +66,8 @@ During this implementation phase, the product moved from a route scaffold into a
 - downstream route content was grouped by reclaim structure instead of flat repetition
 - grouped discharge semantics became more explicit
 - direct feeder outputs can now stay visible together in parallel before the operator drills into one selected downstream route
+- the simulator now consumes generated future steps from `data/08_reporting/**/sims` through the app-ready cache, instead of calculating future discharge interactively in the browser
+- feeder discharge rates remain visible as scenario metadata, but they are no longer edited in the UI because the generated simulation already fixes them
 
 ### 5. Runtime Contract Discipline Improved
 
