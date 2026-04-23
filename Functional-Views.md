@@ -76,6 +76,7 @@ Dense current-state reading of belt and pile content.
 - complementary `Top Surface` mode for `3D` piles
 - persistent per-workspace vertical compression and `3D` point-of-view state
 - workspace-level reading notes that explain what color, shape, and histogram evidence mean for the current dense object
+- route-specific HTML report export for the active dense belt or live pile selection
 
 ### Primary Controls
 
@@ -107,6 +108,7 @@ Historical summarized reading through time.
 - object-level summarized history
 - selected-quality series through time
 - workspace-level reading notes that separate summarized snapshot evidence from dense live-state reading
+- route-specific HTML report export for the selected snapshot plus tracked-quality history
 
 ### Primary Controls
 

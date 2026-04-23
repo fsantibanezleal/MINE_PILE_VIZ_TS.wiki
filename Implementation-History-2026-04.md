@@ -34,6 +34,7 @@ During this implementation phase, the product moved from a route scaffold into a
 | `1.00.014` | simulator moved from browser-side projection to cache-driven `sims` playback with simultaneous feeder columns |
 | `1.00.015` | the app gained a dedicated diagnostics surface for runtime, dataset, and cache-contract status |
 | `1.00.016` | simulator gained one exportable HTML evidence artifact and its `3D` controls were realigned with the other pile-focused routes |
+| `1.00.017` | route-specific HTML evidence export was extended into `Live State` and `Profiler` |
 
 ## Major Product Themes
 
@@ -119,6 +120,13 @@ During this implementation phase, the product moved from a route scaffold into a
 - the repository already had terminal-side cache validation, but the UI did not expose which cache or dataset was actually active
 - `/diagnostics` now exposes dataset label, repo/cache version, cache root, capability flags, and loader-based contract health directly inside the app
 - that surface stays intentionally separate from the operator workspaces so the main route set does not get noisier
+
+### 12. Route-Specific Evidence Export Became Broader
+
+- the first simulator-only export baseline proved that one external HTML artifact could carry operator evidence outside the live app session
+- `Live State` now exports the active dense belt or live pile reading with current context instead of relying on screenshots alone
+- `Profiler` now exports the selected summarized historical snapshot together with the tracked-quality history and snapshot-comparison context
+- the shared HTML/SVG report grammar was extracted centrally, but route semantics remain separate so export structure does not collapse the meaning of the individual workspaces
 
 ## Repository Areas Touched Most Heavily
 
