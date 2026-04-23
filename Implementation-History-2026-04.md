@@ -29,6 +29,7 @@ During this implementation phase, the product moved from a route scaffold into a
 | `1.00.009` | startup preflight and CI became part of the tracked repository baseline |
 | `1.00.010` | repo-managed raw-data cache rebuild and self-hosted real-data validation were added |
 | `1.00.011` | full-circuit `3D` startup view moved to an oblique 45-degree reading angle |
+| `1.00.012` | active workspaces gained explicit reading notes and the repo gained a local PowerShell startup helper |
 
 ## Major Product Themes
 
@@ -89,6 +90,19 @@ During this implementation phase, the product moved from a route scaffold into a
 - the full-circuit `3D` illustration no longer opens from a strict top-down board view
 - startup camera behavior was moved into a shared helper so the oblique view stays deterministic and test-backed
 - the first `3D` read now exposes stage depth and object height before the operator touches the camera controls
+
+### 9. Workspace-Level Reading Notes Became Explicit
+
+- active workspaces now include one compact reading-notes block close to the visible evidence itself
+- those notes make color, geometry, and chart semantics explicit without repeating route-level copy
+- `Live`, `Profiler`, and `Simulator` now distinguish more clearly between visible object geometry and the evidence carried by their histograms or time series
+- the circuit inspector now states how to read stage frames, object forms, and anchor marks directly inside the route
+
+### 10. Local App Startup Got One Simpler Manual Entry Point
+
+- the repo-managed `pnpm dev` workflow remains the main path
+- a local PowerShell wrapper now exists under `scripts/local/` for developers who want one explicit startup command with optional cache-root override and dry-run verification
+- that helper does not replace the repo-managed workflow; it wraps it more explicitly for local manual use
 
 ## Repository Areas Touched Most Heavily
 

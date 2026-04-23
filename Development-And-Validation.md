@@ -59,6 +59,12 @@ Preferred commands:
 - `pnpm dev:restart`
 - `pnpm dev:raw`
 
+There is now also one repo-local PowerShell wrapper for local startup:
+
+- `powershell -ExecutionPolicy Bypass -File scripts/local/start-local-app.ps1`
+
+That helper is intentionally thin. It resolves the repository root, applies an optional `APP_DATA_ROOT`, supports `-SkipCacheCheck`, and exposes a `-DryRun` mode so the local startup path can be verified without leaving a dev server running.
+
 This exists to reduce ambiguous duplicated-dev-server states and to keep recovery explicit inside the repository itself.
 
 The current workflow also reports the blocking PID and, when available, the blocking process name when the default local port is occupied by a different process.

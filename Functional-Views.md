@@ -40,6 +40,7 @@ Structural reading of the modeled area.
 - abstract diagram view
 - configured pile feed/discharge anchor context
 - oblique startup view for the full-circuit `3D` illustration so stage depth and object height are legible immediately
+- compact visual reading notes inside the inspector so stage frames, object forms, and anchor marks do not stay implicit
 
 ### Primary Controls
 
@@ -71,6 +72,7 @@ Dense current-state reading of belt and pile content.
 - current object summaries
 - complementary `Top Surface` mode for `3D` piles
 - persistent per-workspace vertical compression and `3D` point-of-view state
+- workspace-level reading notes that explain what color, shape, and histogram evidence mean for the current dense object
 
 ### Primary Controls
 
@@ -101,6 +103,7 @@ Historical summarized reading through time.
 - reduced summary rows, bands, or cells
 - object-level summarized history
 - selected-quality series through time
+- workspace-level reading notes that separate summarized snapshot evidence from dense live-state reading
 
 ### Primary Controls
 
@@ -131,6 +134,7 @@ Pile-centered discharge reading.
 - downstream route context grouped by active output
 - central object history where available
 - profiler-only time basis for route playback, without silent live fallback as the primary reading mode
+- workspace-level reading notes that separate route-anchor geometry from active-route histogram evidence
 
 ### Primary Controls
 
@@ -169,6 +173,7 @@ If route purposes collapse, several failures follow:
 Shared panels are acceptable when they preserve consistent meaning:
 
 - route-basis framing
+- reading-notes / evidence-note framing
 - profiled quality summaries
 - mass-weighted distributions
 - cell focus detail
