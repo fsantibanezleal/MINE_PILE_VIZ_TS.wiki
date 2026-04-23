@@ -33,6 +33,7 @@ During this implementation phase, the product moved from a route scaffold into a
 | `1.00.013` | live piles and simulator gained simultaneous direct feeder evidence for multi-output pile reading |
 | `1.00.014` | simulator moved from browser-side projection to cache-driven `sims` playback with simultaneous feeder columns |
 | `1.00.015` | the app gained a dedicated diagnostics surface for runtime, dataset, and cache-contract status |
+| `1.00.016` | simulator gained one exportable HTML evidence artifact and its `3D` controls were realigned with the other pile-focused routes |
 
 ## Major Product Themes
 
@@ -69,6 +70,8 @@ During this implementation phase, the product moved from a route scaffold into a
 - direct feeder outputs can now stay visible together in parallel before the operator drills into one selected downstream route
 - the simulator now consumes generated future steps from `data/08_reporting/**/sims` through the app-ready cache, instead of calculating future discharge interactively in the browser
 - feeder discharge rates remain visible as scenario metadata, but they are no longer edited in the UI because the generated simulation already fixes them
+- the simulator now also exports one standalone HTML report for the active pile state and simultaneous feeder evidence, establishing the first operator-facing export baseline in the product
+- simulator `3D` controls were pulled back into the left control panel so pile-focused routes keep the same view-control grammar instead of splitting controls between the sidebar and the central canvas
 
 ### 5. Runtime Contract Discipline Improved
 

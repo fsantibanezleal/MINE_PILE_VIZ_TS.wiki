@@ -138,6 +138,8 @@ Pile-centered discharge reading.
 - read-only discharge-rate context already defined by the generated scenario
 - central object simulation playback without per-feeder tab switching
 - workspace-level reading notes that separate the simulated pile state from the simulated feeder outputs
+- one exportable HTML report for the active simulated pile state and all simultaneous feeder outputs
+- the same left-panel `3D` control grammar used by the other pile-focused routes, including vertical compression
 
 ### Primary Controls
 
@@ -145,6 +147,7 @@ Pile-centered discharge reading.
 - selected quality
 - play / pause / reset
 - selected simulation step
+- export HTML report
 
 ### Use It When
 

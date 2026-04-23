@@ -16,6 +16,8 @@ The preferred pattern is:
 4. validate the slice
 5. track the release in versioned history
 
+One current example of that pattern is the simulator export baseline: the repository now exports one stable HTML artifact for the active simulator state, and follow-up issues track extension into the other routes instead of forcing one oversized export abstraction into the same slice.
+
 ## Reuse Expectations
 
 The repository already documents a reuse-first direction:
