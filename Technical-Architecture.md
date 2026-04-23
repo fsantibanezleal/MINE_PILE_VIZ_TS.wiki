@@ -119,6 +119,7 @@ Important shared building blocks include:
 
 - route-basis framing panels
 - route-intent panels
+- direct-output evidence cards
 - profiled properties panel
 - mass distribution chart
 - cell focus panel

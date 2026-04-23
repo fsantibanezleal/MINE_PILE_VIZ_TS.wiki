@@ -30,6 +30,7 @@ During this implementation phase, the product moved from a route scaffold into a
 | `1.00.010` | repo-managed raw-data cache rebuild and self-hosted real-data validation were added |
 | `1.00.011` | full-circuit `3D` startup view moved to an oblique 45-degree reading angle |
 | `1.00.012` | active workspaces gained explicit reading notes and the repo gained a local PowerShell startup helper |
+| `1.00.013` | live piles and simulator gained simultaneous direct feeder evidence for multi-output pile reading |
 
 ## Major Product Themes
 
@@ -48,6 +49,7 @@ During this implementation phase, the product moved from a route scaffold into a
 - pile-centric hover and inspection behavior became more consistent
 - literal mass histograms replaced color-strip approximations for numeric distributions
 - the dedicated stockpile workspace was ultimately folded into the live dense pile subview
+- live dense pile reading now keeps direct-output feeder evidence visible under the pile when one pile discharges into multiple feeders
 
 ### 3. Route Semantics Became Clearer
 
@@ -62,6 +64,7 @@ During this implementation phase, the product moved from a route scaffold into a
 - discharge outputs became first-class route selectors
 - downstream route content was grouped by reclaim structure instead of flat repetition
 - grouped discharge semantics became more explicit
+- direct feeder outputs can now stay visible together in parallel before the operator drills into one selected downstream route
 
 ### 5. Runtime Contract Discipline Improved
 

@@ -9,9 +9,9 @@ The application is intentionally split into routes that should feel necessary an
 | Route | Main Reading Mode | Time Basis | Resolution Bias | Best Used For |
 |---|---|---|---|---|
 | `Circuit` | structural | static graph context | staged topology | understanding how the modeled area is organized |
-| `Live State` | current dense runtime | latest snapshot | belt and pile detail | seeing what is currently inside tracked belts and piles |
+| `Live State` | current dense runtime | latest snapshot | belt and pile detail | seeing what is currently inside tracked belts and piles, including simultaneous direct feeder outputs under multi-output piles |
 | `Profiler` | historical summary | selected timestamp | summarized history | comparing reduced snapshots through time |
-| `Simulator` | pile-centered historical reading | selected profiler timestamp | discharge-route organization | following one pile into downstream reclaim structure |
+| `Simulator` | pile-centered historical reading | selected profiler timestamp | discharge-route organization | following one pile into downstream reclaim structure while keeping all direct feeder outputs visible together |
 
 ## Reading Flow Diagram
 
@@ -70,6 +70,7 @@ Dense current-state reading of belt and pile content.
 - current dense pile views for `1D`, `2D`, and `3D`
 - mass-weighted histograms for the selected quality
 - current object summaries
+- one direct feeder evidence card per configured output under multi-output pile readings
 - complementary `Top Surface` mode for `3D` piles
 - persistent per-workspace vertical compression and `3D` point-of-view state
 - workspace-level reading notes that explain what color, shape, and histogram evidence mean for the current dense object
@@ -131,6 +132,7 @@ Pile-centered discharge reading.
 
 - one pile or virtual pile kept at the center
 - configured discharge-route organization
+- simultaneous direct feeder evidence cards for every configured output of the selected route anchor
 - downstream route context grouped by active output
 - central object history where available
 - profiler-only time basis for route playback, without silent live fallback as the primary reading mode
