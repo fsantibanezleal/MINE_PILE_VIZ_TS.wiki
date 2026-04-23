@@ -68,6 +68,8 @@ The product uses different rendering strategies depending on the kind of evidenc
 - dense `3D` scenes use `three` through React bindings
 - simple dense `1D` and `2D` surfaces use plain React plus HTML/CSS
 
+The `3D` circuit illustration now also has one explicit startup-camera contract: it should open from an oblique approximately 45-degree view rather than from a strict top-down board. That startup view is now derived through one shared camera helper so the circuit route does not drift back toward an unreadable flat first frame.
+
 The detailed grouped view of licenses and rendering rationale lives in [Rendering Stack And Licensing](Rendering-Stack-And-Licensing).
 
 ## Layout Model

@@ -28,6 +28,7 @@ During this implementation phase, the product moved from a route scaffold into a
 | `1.00.008` | app-ready cache validation became a first-class repository workflow |
 | `1.00.009` | startup preflight and CI became part of the tracked repository baseline |
 | `1.00.010` | repo-managed raw-data cache rebuild and self-hosted real-data validation were added |
+| `1.00.011` | full-circuit `3D` startup view moved to an oblique 45-degree reading angle |
 
 ## Major Product Themes
 
@@ -82,6 +83,12 @@ During this implementation phase, the product moved from a route scaffold into a
 - cache validation now has repo-owned commands that reuse the tracked runtime contract instead of relying on route entry for discovery
 - startup now reuses cache validation before Next.js starts, and GitHub Actions now enforces the tracked validation surface remotely
 - the repository now tracks the raw-data cache exporter itself, plus one explicit `pnpm cache:rebuild` command and a manual self-hosted workflow for validating regenerated real-data caches
+
+### 8. Circuit `3D` Startup Reading Became More Legible
+
+- the full-circuit `3D` illustration no longer opens from a strict top-down board view
+- startup camera behavior was moved into a shared helper so the oblique view stays deterministic and test-backed
+- the first `3D` read now exposes stage depth and object height before the operator touches the camera controls
 
 ## Repository Areas Touched Most Heavily
 

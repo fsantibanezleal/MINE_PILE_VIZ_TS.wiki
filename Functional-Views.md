@@ -39,6 +39,7 @@ Structural reading of the modeled area.
 - illustrative `2D` and `3D` circuit views
 - abstract diagram view
 - configured pile feed/discharge anchor context
+- oblique startup view for the full-circuit `3D` illustration so stage depth and object height are legible immediately
 
 ### Primary Controls
 
@@ -68,6 +69,8 @@ Dense current-state reading of belt and pile content.
 - current dense pile views for `1D`, `2D`, and `3D`
 - mass-weighted histograms for the selected quality
 - current object summaries
+- complementary `Top Surface` mode for `3D` piles
+- persistent per-workspace vertical compression and `3D` point-of-view state
 
 ### Primary Controls
 
@@ -127,6 +130,7 @@ Pile-centered discharge reading.
 - configured discharge-route organization
 - downstream route context grouped by active output
 - central object history where available
+- profiler-only time basis for route playback, without silent live fallback as the primary reading mode
 
 ### Primary Controls
 
