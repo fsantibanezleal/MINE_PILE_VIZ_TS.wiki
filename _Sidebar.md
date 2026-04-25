@@ -1,6 +1,8 @@
 ## MINE_PILE_VIZ_TS
 
 - [Home](Home)
+- [System Overview](System-Overview)
+- [Version Alignment](Version-Alignment)
 
 ## Product
 

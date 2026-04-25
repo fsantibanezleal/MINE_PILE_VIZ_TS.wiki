@@ -61,3 +61,5 @@ That section is especially useful for debugging-heavy topics where the value is 
 Use this history section when you want grouped implementation narrative.
 
 Use the repository `CHANGELOG.md` when you want release-by-release tracked slices.
+
+Use [Version Alignment](Version-Alignment) when you want to confirm quickly whether the wiki is still synchronized with the current tracked app version.

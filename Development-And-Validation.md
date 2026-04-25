@@ -61,13 +61,21 @@ Preferred commands:
 - `pnpm dev:restart`
 - `pnpm dev:raw`
 
-There is now also one repo-local PowerShell wrapper for local startup:
+There are now repo-local PowerShell helpers for clean-clone bootstrap, cache rebuild, and local startup, and they are intentionally numbered in execution order:
 
-- `powershell -ExecutionPolicy Bypass -File scripts/local/start-local-app.ps1`
+- `powershell -ExecutionPolicy Bypass -File scripts/local/01-install-machine-prerequisites.ps1`
+- `powershell -ExecutionPolicy Bypass -File scripts/local/02-install-local-requirements.ps1`
+- `powershell -ExecutionPolicy Bypass -File scripts/local/03-rebuild-local-app-data.ps1`
+- `powershell -ExecutionPolicy Bypass -File scripts/local/04-start-local-app.ps1`
 
-That helper is intentionally thin. It resolves the repository root, applies an optional `APP_DATA_ROOT`, supports `-SkipCacheCheck`, and exposes a `-DryRun` mode so the local startup path can be verified without leaving a dev server running.
+Current intent:
 
-This exists to reduce ambiguous duplicated-dev-server states and to keep recovery explicit inside the repository itself.
+- `01-install-machine-prerequisites.ps1` is the optional elevated preflight for machine-scope Node.js and Python installation when a new workstation or machine policy requires administrator-installed toolchain prerequisites
+- `02-install-local-requirements.ps1` is the clean-clone bootstrap entry point inside the repo; it verifies the local toolchain, attempts user-scope installation of missing Node.js or Python through `winget`, creates the repo-managed Python exporter environment under `.local/python-tools/cache-rebuild`, and installs repo dependencies
+- `03-rebuild-local-app-data.ps1` takes a raw `data/` tree or an explicit `-RawDataRoot`, rebuilds `.local/app-data/v1/` or another `-AppDataRoot`, and can run cache validation immediately afterward
+- `04-start-local-app.ps1` remains the thin local startup wrapper; it resolves the repository root, applies an optional `APP_DATA_ROOT`, supports `-SkipCacheCheck`, and exposes `-DryRun`
+
+Together, these wrappers reduce ambiguous local setup, keep recovery explicit inside the repository itself, and make the clean-clone workflow easier to repeat without rereading all of the README or issue history.
 
 The current workflow also reports the blocking PID and, when available, the blocking process name when the default local port is occupied by a different process.
 

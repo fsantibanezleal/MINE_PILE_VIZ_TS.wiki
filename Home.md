@@ -4,6 +4,8 @@ Mine Pile Visualizer is a local-first web application for exploring circuit topo
 
 The wiki is organized by reading intent so different audiences can go directly to the layer they need:
 
+- [System Overview](System-Overview)
+- [Version Alignment](Version-Alignment)
 - [Business Context](Business-Context)
 - [Functional Views](Functional-Views)
 - [Technical Architecture](Technical-Architecture)
@@ -21,22 +23,27 @@ The wiki is organized by reading intent so different audiences can go directly t
 ### Product And Business Reading
 
 1. [Business Context](Business-Context)
-2. [Functional Views](Functional-Views)
-3. [Implementation History](Implementation-History)
+2. [System Overview](System-Overview)
+3. [Functional Views](Functional-Views)
+4. [Implementation History](Implementation-History)
 
 ### Technical Reading
 
-1. [Technical Architecture](Technical-Architecture)
-2. [Runtime And Data Contract](Runtime-And-Data-Contract)
-3. [Computation And Visualization Semantics](Computation-And-Visualization-Semantics)
-4. [Rendering Stack And Licensing](Rendering-Stack-And-Licensing)
-5. [Repository Structure](Repository-Structure)
+1. [System Overview](System-Overview)
+2. [Version Alignment](Version-Alignment)
+3. [Technical Architecture](Technical-Architecture)
+4. [Runtime And Data Contract](Runtime-And-Data-Contract)
+5. [Computation And Visualization Semantics](Computation-And-Visualization-Semantics)
+6. [Rendering Stack And Licensing](Rendering-Stack-And-Licensing)
+7. [Repository Structure](Repository-Structure)
 
 ### Contributor Reading
 
-1. [Repository Structure](Repository-Structure)
-2. [Development And Validation](Development-And-Validation)
-3. [Implementation History](Implementation-History)
+1. [System Overview](System-Overview)
+2. [Version Alignment](Version-Alignment)
+3. [Repository Structure](Repository-Structure)
+4. [Development And Validation](Development-And-Validation)
+5. [Implementation History](Implementation-History)
 
 ### Debugging And Evidence Reading
 
@@ -76,6 +83,8 @@ The wiki is organized by reading intent so different audiences can go directly t
 
 If you are opening the project for the first time, the shortest accurate summary is:
 
+- the most efficient single-page orientation is now [System Overview](System-Overview)
+- the fastest version-drift check is now [Version Alignment](Version-Alignment)
 - `Circuit` is the structural reading of the modeled area
 - `Live State` is the dense current reading for both belts and piles, including simultaneous direct-feeder evidence under multi-output piles
 - `Profiler` is the historical summarized reading
